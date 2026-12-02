@@ -1,0 +1,35 @@
+{
+  "name": "@maximoai/media-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for Maximo Media — search, download, attribute, and generate open-licence images, video, music, sound effects, and voice clips.",
+  "license": "MIT",
+  "author": "Maximo AI Ltd",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maximoai-co/maximo-media.git",
+    "directory": "packages/sdk-ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

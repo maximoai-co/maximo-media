@@ -1,0 +1,67 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.maximoai/media",
+  "title": "Maximo Media",
+  "description": "Licence-checked open media library (images, video clips, music, sound effects, voice clips) with ready-made TASL credits and optional pay-as-you-go generation.",
+  "version": "0.1.0",
+  "websiteUrl": "https://maximoai.co/media",
+  "repository": {
+    "url": "https://github.com/maximoai-co/maximo-media",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://media.maximoai.co/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@maximoai/media",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Run Maximo Media as a local stdio MCP server (supports optional BYOK connectors)."
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MAXIMO_API_KEY",
+          "description": "Optional Maximo AI API key for Free/Builder limits, full-resolution originals, and paid generation.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "UNSPLASH_ACCESS_KEY",
+          "description": "Optional client-side BYOK Unsplash API key (requests go directly to Unsplash).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PEXELS_API_KEY",
+          "description": "Optional client-side BYOK Pexels API key (requests go directly to Pexels).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PIXABAY_API_KEY",
+          "description": "Optional client-side BYOK Pixabay API key (requests go directly to Pixabay).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "COVERR_API_KEY",
+          "description": "Optional client-side BYOK Coverr API key (requests go directly to Coverr).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

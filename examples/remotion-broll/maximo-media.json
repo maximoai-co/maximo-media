@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "output_dir": "public/media",
+  "assets": [
+    {
+      "id": "replaceWithVideoId",
+      "rendition": "original",
+      "filename": "orbital-broll.mp4",
+      "sha256": null,
+      "bytes": null,
+      "mime": "video/mp4",
+      "licence": "pd-us-gov",
+      "credit_required": false,
+      "credit": "\"Earth Horizon Flyover\" by NASA via NASA (Public Domain (US Gov))",
+      "added_at": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "replaceWithMusicId",
+      "rendition": "original",
+      "filename": "ambient-score.mp3",
+      "sha256": null,
+      "bytes": null,
+      "mime": "audio/mpeg",
+      "licence": "cc0",
+      "credit_required": false,
+      "credit": "\"Emerald Pulse\" via Maximo Media (CC0 1.0)",
+      "added_at": "2026-12-02T00:00:00Z"
+    }
+  ]
+}

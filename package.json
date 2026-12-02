@@ -1,0 +1,19 @@
+{
+  "name": "@maximoai/maximo-media-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Maximo AI Ltd",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

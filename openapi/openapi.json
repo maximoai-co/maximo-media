@@ -1,0 +1,1154 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Maximo Media API",
+    "version": "1.0.0",
+    "description": "Licence-checked library of open-licence images, video clips, music tracks, sound effects, and voice clips, plus pay-as-you-go AI generation billed from the Maximo wallet.",
+    "contact": {
+      "name": "Maximo AI Ltd",
+      "email": "media@maximoai.co",
+      "url": "https://maximoai.co/media/developers"
+    },
+    "license": {
+      "name": "Maximo Media Licence",
+      "url": "https://maximoai.co/media/licences"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://media.maximoai.co/v1",
+      "description": "Maximo Media REST API v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Maximo API key or OAuth 2.1 access token. Optional on public read endpoints (Visitor tier)."
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "retry_after": {
+                "type": "integer"
+              },
+              "upgrade_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      },
+      "AssetSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "url",
+          "licence",
+          "credit_text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "music",
+              "sound",
+              "voice"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "licence": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "credit_required": {
+                "type": "boolean"
+              },
+              "share_alike": {
+                "type": "boolean"
+              }
+            }
+          },
+          "credit_text": {
+            "type": "string"
+          },
+          "usage_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ai_generated": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bpm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "preview_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "thumbnail_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DownloadResponse": {
+        "type": "object",
+        "required": [
+          "url",
+          "expires_at",
+          "filename",
+          "mime",
+          "credit"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mime": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rendition": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          }
+        }
+      },
+      "GenerationJob": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "price_usd"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "music",
+              "video",
+              "voice",
+              "sound"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "price_usd": {
+            "type": "number"
+          },
+          "settled_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/search": {
+      "get": {
+        "operationId": "searchMedia",
+        "summary": "Search images, video clips, music, sound effects and voice clips",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "music",
+                "sound",
+                "voice"
+              ]
+            }
+          },
+          {
+            "name": "licence",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "no_credit"
+            },
+            "description": "no_credit (default), open, or a canonical licence code"
+          },
+          {
+            "name": "orientation",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "landscape",
+                "portrait",
+                "square"
+              ]
+            }
+          },
+          {
+            "name": "min_width",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "min_height",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "duration_min",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "duration_max",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "bpm_min",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "bpm_max",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "mood",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "colour",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "relevant",
+                "popular",
+                "new"
+              ],
+              "default": "relevant"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 24
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "default",
+                "full"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results"
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/assets/{id}": {
+      "get": {
+        "operationId": "getAsset",
+        "summary": "Get full asset metadata, renditions, licence proof, and credit formats",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full asset record"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/assets/{id}/download": {
+      "get": {
+        "operationId": "downloadAsset",
+        "summary": "Get a 1-hour signed download URL, filename, bytes, mime, sha256 and credit text",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rendition",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Signed download details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Original rendition requires a free or paid Maximo account"
+          },
+          "429": {
+            "description": "Daily download cap reached"
+          }
+        }
+      }
+    },
+    "/assets/{id}/similar": {
+      "get": {
+        "operationId": "findSimilarAssets",
+        "summary": "Find visually, musically, or topically similar live assets",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Similar items"
+          }
+        }
+      }
+    },
+    "/assets/{id}/publish": {
+      "post": {
+        "operationId": "publishGeneratedAsset",
+        "summary": "Opt-in to publish your private generated asset to the public library",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "licence": {
+                    "type": "string",
+                    "enum": [
+                      "maximo-media",
+                      "cc0"
+                    ],
+                    "default": "maximo-media"
+                  },
+                  "creator_handle": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Asset published"
+          }
+        }
+      }
+    },
+    "/collections": {
+      "get": {
+        "operationId": "listCollections",
+        "summary": "List curated media collections",
+        "responses": {
+          "200": {
+            "description": "Collections list"
+          }
+        }
+      }
+    },
+    "/collections/{slug}": {
+      "get": {
+        "operationId": "getCollection",
+        "summary": "Get a curated collection and its items",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 24
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Collection detail"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/new": {
+      "get": {
+        "operationId": "listNewAssets",
+        "summary": "Browse newly added assets by type and date",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "music",
+                "sound",
+                "voice"
+              ]
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 24
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "New items"
+          }
+        }
+      }
+    },
+    "/credits": {
+      "post": {
+        "operationId": "buildCreditsBlock",
+        "summary": "Generate a combined TASL attribution block for one or more asset IDs",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ids"
+                ],
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "plain",
+                      "markdown",
+                      "html",
+                      "json",
+                      "end_card"
+                    ],
+                    "default": "plain"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Combined credits block"
+          }
+        }
+      }
+    },
+    "/reports": {
+      "post": {
+        "operationId": "reportAsset",
+        "summary": "Submit a licence, takedown, or content safety report on an asset",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "asset_id",
+                  "category"
+                ],
+                "properties": {
+                  "asset_id": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "copyright",
+                      "licence_error",
+                      "unsafe_content",
+                      "broken_file",
+                      "other"
+                    ]
+                  },
+                  "details": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "reporter_email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Report recorded"
+          }
+        }
+      }
+    },
+    "/generate/image": {
+      "post": {
+        "operationId": "generateImage",
+        "summary": "Generate a private AI image billed from your Maximo wallet",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "prompt",
+                  "max_cost_usd"
+                ],
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 2000
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "768",
+                      "1k",
+                      "1.5k",
+                      "2k",
+                      "4k"
+                    ],
+                    "default": "1k"
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "default": "1:1"
+                  },
+                  "max_cost_usd": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "webhook_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Generation job completed or queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationJob"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Builder tier or wallet balance required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/generate/music": {
+      "post": {
+        "operationId": "generateMusic",
+        "summary": "Generate a private AI music track billed from your Maximo wallet",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "prompt",
+                  "max_cost_usd"
+                ],
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 2000
+                  },
+                  "style": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "instrumental": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "max_cost_usd": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "webhook_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Generation job completed or queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationJob"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Builder tier or wallet balance required"
+          },
+          "503": {
+            "description": "Music provider temporarily unavailable (reserve guard)"
+          }
+        }
+      }
+    },
+    "/jobs/{id}": {
+      "get": {
+        "operationId": "getGenerationJob",
+        "summary": "Get generation job status, outputs, and settled price (owner only)",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationJob"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/account": {
+      "get": {
+        "operationId": "getAccount",
+        "summary": "Get tier, caps used and left, wallet balance, spending caps, and generation prices",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Account details"
+          },
+          "401": {
+            "description": "Authentication required"
+          }
+        }
+      }
+    },
+    "/account/caps": {
+      "patch": {
+        "operationId": "updateSpendingCaps",
+        "summary": "Update your personal per-call and per-day USD generation spending caps",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "max_cost_per_call_usd": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 50
+                  },
+                  "max_cost_per_day_usd": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated spending caps"
+          }
+        }
+      }
+    }
+  },
+  "x-maximo-tiers": {
+    "visitor": {
+      "tier": "visitor",
+      "requestsPerMinute": 60,
+      "requestsPerDay": 600,
+      "downloadsPerDay": 50,
+      "originalsAllowed": false,
+      "generationAllowed": false,
+      "overageUsdPer1000Calls": null
+    },
+    "free": {
+      "tier": "free",
+      "requestsPerMinute": 60,
+      "requestsPerDay": 1000,
+      "downloadsPerDay": 200,
+      "originalsAllowed": true,
+      "generationAllowed": false,
+      "overageUsdPer1000Calls": null
+    },
+    "builder": {
+      "tier": "builder",
+      "requestsPerMinute": 600,
+      "requestsPerDay": 50000,
+      "downloadsPerDay": 5000,
+      "originalsAllowed": true,
+      "generationAllowed": true,
+      "overageUsdPer1000Calls": 0.5
+    },
+    "admin": {
+      "tier": "admin",
+      "requestsPerMinute": 1200,
+      "requestsPerDay": 250000,
+      "downloadsPerDay": 25000,
+      "originalsAllowed": true,
+      "generationAllowed": true,
+      "overageUsdPer1000Calls": null
+    }
+  },
+  "x-maximo-generation-prices": {
+    "image_768": {
+      "kind": "image_768",
+      "label": "Image 768px",
+      "providerCostUsd": 0.0205,
+      "priceUsd": 0.05,
+      "enabledByDefault": true,
+      "flag": "media.generate.image"
+    },
+    "image_1k": {
+      "kind": "image_1k",
+      "label": "Image 1K",
+      "providerCostUsd": 0.024,
+      "priceUsd": 0.05,
+      "enabledByDefault": true,
+      "flag": "media.generate.image"
+    },
+    "image_15k": {
+      "kind": "image_15k",
+      "label": "Image 1.5K",
+      "providerCostUsd": 0.035,
+      "priceUsd": 0.07,
+      "enabledByDefault": true,
+      "flag": "media.generate.image"
+    },
+    "image_2k": {
+      "kind": "image_2k",
+      "label": "Image 2K",
+      "providerCostUsd": 0.05,
+      "priceUsd": 0.1,
+      "enabledByDefault": true,
+      "flag": "media.generate.image"
+    },
+    "image_4k": {
+      "kind": "image_4k",
+      "label": "Image 4K",
+      "providerCostUsd": 0.3035,
+      "priceUsd": 0.61,
+      "enabledByDefault": true,
+      "flag": "media.generate.image"
+    },
+    "music": {
+      "kind": "music",
+      "label": "Music Track (Suno)",
+      "providerCostUsd": 0.06,
+      "priceUsd": 0.12,
+      "enabledByDefault": true,
+      "flag": "media.generate.music"
+    },
+    "video": {
+      "kind": "video",
+      "label": "Video Clip",
+      "providerCostUsd": 0.4,
+      "priceUsd": 0.8,
+      "enabledByDefault": false,
+      "flag": "media.generate.video"
+    },
+    "voice": {
+      "kind": "voice",
+      "label": "Voice Clip",
+      "providerCostUsd": 0.03,
+      "priceUsd": 0.06,
+      "enabledByDefault": false,
+      "flag": "media.generate.voice"
+    },
+    "sound": {
+      "kind": "sound",
+      "label": "Sound Effect",
+      "providerCostUsd": 0.02,
+      "priceUsd": 0.04,
+      "enabledByDefault": false,
+      "flag": "media.generate.voice"
+    }
+  }
+}

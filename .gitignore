@@ -1,0 +1,8 @@
+node_modules/
+**/dist/
+python/.venv/
+python/**/__pycache__/
+python/*.egg-info/
+.DS_Store
+._*
+*.log

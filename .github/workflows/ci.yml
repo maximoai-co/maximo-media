@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  typescript:
+    name: TypeScript SDK & CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile || pnpm install
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+
+  python:
+    name: Python SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - working-directory: python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pytest -v
+
+  validate-manifests:
+    name: Validate OpenAPI, server.json, and Skill
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          spec = json.loads(pathlib.Path("openapi/openapi.json").read_text())
+          assert spec["openapi"].startswith("3.1"), "Expected OpenAPI 3.1"
+          assert len(spec["paths"]) >= 10
+
+          srv = json.loads(pathlib.Path("server.json").read_text())
+          assert srv["name"] == "co.maximoai/media"
+          assert srv["remotes"][0]["type"] == "streamable-http"
+          assert srv["packages"][0]["identifier"] == "@maximoai/media"
+
+          pkg = json.loads(pathlib.Path("packages/cli/package.json").read_text())
+          assert pkg["mcpName"] == srv["name"]
+
+          skill = pathlib.Path("skills/maximo-media/SKILL.md").read_text()
+          m = re.match(r"^---\n(.*?)\n---\n", skill, re.S)
+          assert m, "Missing YAML frontmatter"
+          keys = sorted(line.split(":")[0].strip() for line in m.group(1).splitlines() if ":" in line)
+          assert keys == ["description", "name"], f"Expected only portable frontmatter keys, got {keys}"
+          print("All manifest and skill checks passed.")
+          PY

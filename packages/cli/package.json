@@ -1,0 +1,40 @@
+{
+  "name": "@maximoai/media",
+  "mcpName": "co.maximoai/media",
+  "version": "0.1.0",
+  "description": "Maximo Media CLI and local stdio MCP server — search, download, attribute, lock, and generate licence-checked images, video, music, sound effects, and voice clips.",
+  "license": "MIT",
+  "author": "Maximo AI Ltd",
+  "type": "module",
+  "bin": {
+    "maximo-media": "./bin/maximo-media"
+  },
+  "files": [
+    "bin/",
+    "dist/cli.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maximoai-co/maximo-media.git",
+    "directory": "packages/cli"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/cli.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@maximoai/media-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.4",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
