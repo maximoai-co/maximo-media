@@ -9,11 +9,10 @@ importers:
   .: {}
 
   packages/cli:
-    dependencies:
+    devDependencies:
       '@maximoai/media-sdk':
         specifier: workspace:*
         version: link:../sdk-ts
-    devDependencies:
       '@types/node':
         specifier: ^22.15.0
         version: 22.20.7

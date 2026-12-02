@@ -5,6 +5,9 @@
   "description": "Maximo Media CLI and local stdio MCP server — search, download, attribute, lock, and generate licence-checked images, video, music, sound effects, and voice clips.",
   "license": "MIT",
   "author": "Maximo AI Ltd",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
     "maximo-media": "./bin/maximo-media"
@@ -28,10 +31,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test test/*.test.ts"
   },
-  "dependencies": {
-    "@maximoai/media-sdk": "workspace:*"
-  },
   "devDependencies": {
+    "@maximoai/media-sdk": "workspace:*",
     "@types/node": "^22.15.0",
     "esbuild": "^0.25.4",
     "tsx": "^4.19.4",
