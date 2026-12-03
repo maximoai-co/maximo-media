@@ -1,3 +1,9 @@
+<p align="left">
+  <a href="https://maximoai.co/media">
+    <img src="https://media.maximoai.co/media/maximo-ai-icon-192.png" width="48" height="48" alt="Maximo Media">
+  </a>
+</p>
+
 # maximo-media (Python SDK)
 
 Official synchronous and asynchronous Python client for [Maximo Media](https://maximoai.co/media) — a licence-checked open library of images, video clips, music, sound effects, and voice clips, with ready-made attribution credits and optional pay-as-you-go generation.

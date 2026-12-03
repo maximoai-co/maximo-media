@@ -3,8 +3,25 @@
   "name": "co.maximoai/media",
   "title": "Maximo Media",
   "description": "Licence-checked open media library (images, video, music, SFX, voice) with TASL credits.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://maximoai.co/media",
+  "icons": [
+    {
+      "src": "https://media.maximoai.co/media/maximo-ai-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://media.maximoai.co/media/maximo-ai-icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://media.maximoai.co/media/maximo-ai-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/maximoai-co/maximo-media",
     "source": "github"
@@ -19,7 +36,7 @@
     {
       "registryType": "npm",
       "identifier": "@maximoai/media",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

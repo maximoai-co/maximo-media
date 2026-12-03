@@ -30,7 +30,7 @@ DEFAULT_TIMEOUT = 30.0
 def _build_headers(api_key: str | None, preview_token: str | None, extra: dict[str, str] | None = None) -> dict[str, str]:
     headers: dict[str, str] = {
         "Accept": "application/json",
-        "User-Agent": "maximo-media-python/0.1.0",
+        "User-Agent": "maximo-media-python/0.1.1",
     }
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"

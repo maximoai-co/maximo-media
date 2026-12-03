@@ -12,6 +12,10 @@
     "license": {
       "name": "Maximo Media Licence",
       "url": "https://maximoai.co/media/licences"
+    },
+    "x-logo": {
+      "url": "https://media.maximoai.co/media/maximo-ai-icon-512.png",
+      "altText": "Maximo Media"
     }
   },
   "servers": [

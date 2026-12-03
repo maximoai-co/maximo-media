@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "maximo-media"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official Python SDK (sync and async) for the Maximo Media open-licence media library and pay-as-you-go generation API."
 readme = "README.md"
 license = { text = "MIT" }

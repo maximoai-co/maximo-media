@@ -1,6 +1,8 @@
 {
   "name": "@maximoai/media-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "homepage": "https://maximoai.co/media/developers",
+  "bugs": "https://github.com/maximoai-co/maximo-media/issues",
   "description": "TypeScript SDK for Maximo Media — search, download, attribute, and generate open-licence images, video, music, sound effects, and voice clips.",
   "license": "MIT",
   "author": "Maximo AI Ltd",

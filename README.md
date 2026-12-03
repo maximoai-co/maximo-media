@@ -1,4 +1,16 @@
+<p align="center">
+  <a href="https://maximoai.co/media">
+    <img src="https://media.maximoai.co/media/maximo-ai-icon-192.png" width="64" height="64" alt="Maximo Media">
+  </a>
+</p>
+
 # Maximo Media
+
+<p align="center">
+  <a href="https://maximoai.co/media">
+    <img src="https://media.maximoai.co/media/og-image.png?v=20261203" width="100%" alt="Maximo Media — Open media for humans and AI agents">
+  </a>
+</p>
 
 **Maximo Media** is a licence-checked open library of images, video clips, music tracks, sound effects, and voice clips, refreshed nightly, with ready-made attribution credits, agent-ready interfaces (CLI, remote and local MCP, TypeScript and Python SDKs, Agent Skill), and optional pay-as-you-go AI generation for gaps.
 

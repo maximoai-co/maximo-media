@@ -161,7 +161,29 @@ export async function handleStdioRpcMessage(
       result: {
         protocolVersion: pv,
         capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: { listChanged: false } },
-        serverInfo: { name: "co.maximoai/media", title: "Maximo Media (local stdio)", version: "0.1.0" },
+        serverInfo: {
+          name: "co.maximoai/media",
+          title: "Maximo Media (local stdio)",
+          version: "0.1.1",
+          websiteUrl: "https://maximoai.co/media",
+          icons: [
+            {
+              src: "https://media.maximoai.co/media/maximo-ai-icon-512.png",
+              mimeType: "image/png",
+              sizes: ["512x512"],
+            },
+            {
+              src: "https://media.maximoai.co/media/maximo-ai-icon-192.png",
+              mimeType: "image/png",
+              sizes: ["192x192"],
+            },
+            {
+              src: "https://media.maximoai.co/media/maximo-ai-icon.svg",
+              mimeType: "image/svg+xml",
+              sizes: ["any"],
+            },
+          ],
+        },
       },
     };
   }

@@ -1,3 +1,9 @@
+<p align="left">
+  <a href="https://maximoai.co/media">
+    <img src="https://media.maximoai.co/media/maximo-ai-icon-192.png" width="48" height="48" alt="Maximo Media">
+  </a>
+</p>
+
 # @maximoai/media-sdk
 
 Official zero-dependency TypeScript ESM SDK for [Maximo Media](https://maximoai.co/media). Works in Node.js 20+, Bun, Deno, Cloudflare Workers, and browsers.

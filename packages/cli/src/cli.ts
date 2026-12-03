@@ -16,7 +16,7 @@ import { clearConfig, readConfig, resolveRuntimeConfig, writeConfig } from "./co
 import { readManifest, sha256File, upsertManifestEntry, writeManifest } from "./manifest.js";
 import { runStdioMcpServer } from "./stdioMcp.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 // Section 14 exact exit codes: 0 ok, 1 error, 2 usage, 3 auth, 4 quota, 5 payment
 export const EXIT_OK = 0;
